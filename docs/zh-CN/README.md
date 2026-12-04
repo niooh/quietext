@@ -17,9 +17,11 @@
 
 ## 构建
 
-依赖：Windows 7+, MinGW-w64。
+你可以直接从 [Releases 页面](https://github.com/niooh/quietext/releases/) 下载预构建的版本进行使用，
+但我们也推荐你自行构建以获得最好的兼容性：
 
-在项目根目录用 PowerShell 或 CMD 运行：
+- 构建依赖：Windows 7+, MinGW-w64。
+- 在项目根目录用 PowerShell 或 CMD 运行：
 
 ```pwsh
 .\build.bat
@@ -28,6 +30,18 @@
 产物为 `dist\quietext.exe`，可以直接运行。
 
 ## 安装 / 卸载
+
+如果你使用 [Scoop](https://scoop.sh/) 或 [Binage](https://github.com/niooh/binage) 这类包管理器，推荐优先使用包管理器提供的 shim/link 机制添加，而无需手动修改 PATH：
+
+```pwsh
+# scoop
+scoop shim add quietext .\dist\quietext.exe
+
+# binage
+binage add .\dist\quietext.exe
+```
+
+此外，也可以使用本项目提供的脚本进行安装/卸载：
 
 ```pwsh
 .\install.bat     # 复制到 %LOCALAPPDATA%\quietext\bin 并加入用户 PATH

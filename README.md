@@ -17,9 +17,11 @@ A minimal text editor for Windows. It does only one thing: **silently modify tex
 
 ## Build
 
-Requirements: Windows 7+, MinGW-w64.
+You can download a pre-built binary directly from the [Releases Page](https://github.com/niooh/quietext/releases/) and try it out.
+But we also recommend building from source for the best compatibility:
 
-From the project root, run in PowerShell or CMD:
+- Build dependencies: Windows 7+, MinGW-w64.
+- From the project root, run in PowerShell or CMD:
 
 ```pwsh
 .\build.bat
@@ -28,6 +30,18 @@ From the project root, run in PowerShell or CMD:
 Output is `dist\quietext.exe`, ready to run.
 
 ## Install / Uninstall
+
+If you use a package manager such as [Scoop](https://scoop.sh/) or [Binage](https://github.com/niooh/binage), prefer the shim/link mechanism provided by your package manager over manually modifying your PATH:
+
+```pwsh
+# scoop
+scoop shim add quietext .\dist\quietext.exe
+
+# binage
+binage add .\dist\quietext.exe
+```
+
+Alternatively, you can use the provided install/uninstall scripts:
 
 ```pwsh
 .\install.bat     # Copy to %LOCALAPPDATA%\quietext\bin and add to the user PATH
